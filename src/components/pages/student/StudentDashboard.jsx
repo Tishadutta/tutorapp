@@ -63,8 +63,14 @@ const StudentDashboard = () => {
 
     teacherAPI
       .getNearby(lat, lng, filters.maxDistance)
+      // .then((res) => {
+      //   console.log("Nearby tutors response:", res.data);
+      //   setTutors(filterTutors(res.data));
+      // })
       .then((res) => {
-        console.log("Nearby tutors response:", res.data);
+        console.log("API RESPONSE:", res.data);
+        
+
         setTutors(filterTutors(res.data));
       })
       .catch((err) => {

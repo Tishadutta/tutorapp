@@ -23,6 +23,9 @@ const LoginPage = () => {
     subjects: "",
     hourly_fee: 0,
     address: "",
+
+    latitude: "",
+    longitude: "",
   });
 
   const roleFromQuery = new URLSearchParams(location.search).get("role");
@@ -34,6 +37,28 @@ const LoginPage = () => {
       setMode(roleFromQuery + "-login");
     }
   }, [roleFromQuery]);
+
+  const getCurrentLocation = () => {
+    if (!navigator.geolocation) {
+      toast.error("Geolocation is not supported by your browser");
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setFormData((prev) => ({
+          ...prev,
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+        }));
+
+        toast.success("Location captured successfully");
+      },
+      () => {
+        toast.error("Unable to fetch location");
+      },
+    );
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -95,6 +120,10 @@ if (mode === "student-login") {
         teacherData.append("email", formData.email);
         teacherData.append("phone", formData.phone);
         teacherData.append("password", formData.password);
+
+        teacherData.append("latitude", formData.latitude);
+
+        teacherData.append("longitude", formData.longitude);
 
         teacherData.append("experience", Number(formData.experience));
 
@@ -282,7 +311,20 @@ if (mode === "student-login") {
                   required
                 />
               </div>
+              <button
+                type="button"
+                onClick={getCurrentLocation}
+                className="w-full bg-blue-500 text-white py-2 rounded-lg"
+              >
+                📍 Use My Current Location
+              </button>
 
+              {formData.latitude && formData.longitude && (
+                <div className="text-green-600 text-sm">
+                  Location Captured Successfully
+                </div>
+              )}
+              
               <input
                 type="number"
                 placeholder="Experience (years)"
