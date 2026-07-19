@@ -44,6 +44,12 @@ const AdminDashboard = () => {
       const pendingRes = await adminAPI.getPendingTeachers();
       setPendingTeachers(pendingRes.data);
 
+      const teachersRes = await adminAPI.getAllTeachers();
+      setAllTeachers(teachersRes.data);
+
+      const studentsRes = await adminAPI.getAllStudents();
+      setStudents(studentsRes.data);
+
       setLoading(false);
     } catch (error) {
       toast.error("Failed to fetch dashboard data");
@@ -122,7 +128,6 @@ const AdminDashboard = () => {
           </div>
         </div>
       </div>
-
       {/* Main Content */}
       <div className="container mx-auto px-6 py-8">
         {/* Analytics Cards */}
@@ -175,7 +180,6 @@ const AdminDashboard = () => {
             subtitle="Total platform users"
           />
         </div>
-
         {/* Tabs */}
         <div className="bg-white rounded-lg shadow-md">
           <div className="border-b">
@@ -217,7 +221,6 @@ const AdminDashboard = () => {
               </button>
             </div>
           </div>
-
           {/* Tab Content */}
           <div className="p-6">
             {/* Pending Verifications Tab */}
@@ -366,36 +369,80 @@ const AdminDashboard = () => {
             )}
 
             {/* All Teachers Tab */}
+
             {activeTab === "all-teachers" && (
-              <div className="text-center py-12">
-                <FaChalkboardTeacher className="text-6xl text-accent mx-auto mb-4" />
-                <p className="text-xl text-gray-600">All Teachers Section</p>
-                <p className="text-gray-500 mt-2">
-                  Verified teachers will be displayed here.
-                </p>
-                <p className="text-sm text-gray-400 mt-4">
-                  (Feature coming soon)
-                </p>
+              <div className="overflow-x-auto">
+                {allTeachers.length === 0 ? (
+                  <p className="text-center text-gray-500 py-10">
+                    No teachers found
+                  </p>
+                ) : (
+                  <table className="w-full">
+                    <thead>
+                      <tr className="bg-background border-b-2">
+                        <th className="p-4 text-left">Name</th>
+                        <th className="p-4 text-left">Email</th>
+                        <th className="p-4 text-left">Phone</th>
+                        <th className="p-4 text-left">Subjects</th>
+                        <th className="p-4 text-left">Status</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      {allTeachers.map((teacher) => (
+                        <tr key={teacher.id} className="border-b">
+                          <td className="p-4">{teacher.name}</td>
+                          <td className="p-4">{teacher.email}</td>
+                          <td className="p-4">{teacher.phone}</td>
+                          <td className="p-4">{teacher.subjects}</td>
+                          <td className="p-4">
+                            {teacher.is_verified ? "Verified" : "Pending"}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
               </div>
             )}
 
             {/* Students Tab */}
+
             {activeTab === "students" && (
-              <div className="text-center py-12">
-                <FaUsers className="text-6xl text-primary mx-auto mb-4" />
-                <p className="text-xl text-gray-600">Students Section</p>
-                <p className="text-gray-500 mt-2">
-                  Registered students will be displayed here.
-                </p>
-                <p className="text-sm text-gray-400 mt-4">
-                  (Feature coming soon)
-                </p>
+              <div className="overflow-x-auto">
+                {students.length === 0 ? (
+                  <p className="text-center text-gray-500 py-10">
+                    No students found
+                  </p>
+                ) : (
+                  <table className="w-full">
+                    <thead>
+                      <tr className="bg-background border-b-2">
+                        <th className="p-4 text-left">Name</th>
+                        <th className="p-4 text-left">Email</th>
+                        <th className="p-4 text-left">Phone</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      {students.map((student) => (
+                        <tr key={student.id} className="border-b">
+                          <td className="p-4">{student.name}</td>
+                          <td className="p-4">{student.email}</td>
+                          <td className="p-4">{student.phone}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
               </div>
             )}
-          </div>
-        </div>
-      </div>
-
+          </div>{" "}
+          {/* End p-6 */}
+        </div>{" "}
+        {/* End bg-white */}
+      </div>{" "}
+      {/* End container */}
       {/* Teacher Details Modal */}
       {showDetailsModal && selectedTeacher && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">

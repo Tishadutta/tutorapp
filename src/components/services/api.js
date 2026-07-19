@@ -91,6 +91,8 @@ export const demoAPI = {
 // Admin
 export const adminAPI = {
   getPendingTeachers: () => api.get("/admin/pending-teachers"),
+  getAllTeachers: () => api.get("/admin/all-teachers"),
+  getAllStudents: () => api.get("/admin/all-students"),
   approveTeacher: (id) => api.post(`/admin/approve-teacher/${id}`),
   rejectTeacher: (id) => api.post(`/admin/reject-teacher/${id}`),
   getAnalytics: () => api.get("/admin/analytics"),

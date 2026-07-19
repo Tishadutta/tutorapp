@@ -79,7 +79,8 @@ if (mode === "student-login") {
   role = "admin";
 }
        console.log("Trying login for:", role);
-
+       console.log("Current Mode:", mode);
+       console.log("Sending Role:", role);
        await login(formData.email, formData.password, role);
 
        console.log("Login successful");

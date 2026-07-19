@@ -16,7 +16,7 @@ const StudentDashboard = () => {
   const [filters, setFilters] = useState({
     subject: "",
     maxPrice: "",
-    minRating: "",
+    
     maxDistance: 5,
   });
   
@@ -43,7 +43,7 @@ const StudentDashboard = () => {
 
         setLocation({ lat, lng });
 
-        searchNearbyTutors(lat, lng);
+        toast.success("Location detected successfully.");
       },
       (error) => {
         console.error(error);
@@ -86,17 +86,16 @@ const StudentDashboard = () => {
       )
         return false;
       if (filters.maxPrice && tutor.hourly_fee > filters.maxPrice) return false;
-      if (filters.minRating && (tutor.rating || 0) < filters.minRating)
-        return false;
+      
       return true;
     });
   };
 
-  useEffect(() => {
-    if (location.lat !== null && location.lng !== null) {
-      searchNearbyTutors(location.lat, location.lng);
-    }
-  }, [location, filters]);
+  // useEffect(() => {
+  //   if (location.lat !== null && location.lng !== null) {
+  //     searchNearbyTutors(location.lat, location.lng);
+  //   }
+  // }, [location, filters]);
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -137,32 +136,35 @@ const StudentDashboard = () => {
               }
               className="px-4 py-2 border rounded-lg"
             />
-            <input
-              type="number"
-              placeholder="Min Rating"
-              value={filters.minRating}
-              onChange={(e) =>
-                setFilters({ ...filters, minRating: e.target.value })
-              }
-              className="px-4 py-2 border rounded-lg"
-              min="1"
-              max="5"
-            />
-            <input
-              type="number"
-              placeholder="Max Distance (km)"
-              value={filters.maxDistance}
-              onChange={(e) =>
-                setFilters({ ...filters, maxDistance: e.target.value })
-              }
-              className="px-4 py-2 border rounded-lg"
-              max="5"
-            />
+
             <button
               onClick={getUserLocation}
               className="bg-primary text-white px-4 py-2 rounded-lg"
             >
               Use My Location
+            </button>
+            <button
+              onClick={() => {
+                if (!filters.subject.trim()) {
+                  toast.error("Please enter a subject.");
+                  return;
+                }
+
+                if (!filters.maxPrice) {
+                  toast.error("Please enter your affordable fee.");
+                  return;
+                }
+
+                if (location.lat === null || location.lng === null) {
+                  toast.error("Please click Use My Location first.");
+                  return;
+                }
+
+                searchNearbyTutors(location.lat, location.lng);
+              }}
+              className="bg-green-600 text-white px-4 py-2 rounded-lg"
+            >
+              Search Tutors
             </button>
           </div>
         </div>
@@ -176,9 +178,7 @@ const StudentDashboard = () => {
               className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition"
             >
               <img
-                src={
-                  tutor.profile_photo_url || "https://via.placeholder.com/150"
-                }
+                src={tutor.profile_photo_url || "https://picsum.photos/150"}
                 alt={tutor.name}
                 className="w-32 h-32 rounded-full mx-auto mb-4"
               />
