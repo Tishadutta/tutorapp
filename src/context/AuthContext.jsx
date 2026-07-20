@@ -22,11 +22,14 @@ export const AuthProvider = ({ children }) => {
       roleType,
     });
     
-    const response = await axios.post("http://localhost:8000/auth/login", {
-      email,
-      password,
-      role: roleType,
-    });
+    const response = await axios.post(
+      "https://tutorappbackend.onrender.com/auth/login",
+      {
+        email,
+        password,
+        role: roleType,
+      },
+    );
 
     setToken(response.data.access_token);
     setRole(response.data.role);
@@ -41,14 +44,14 @@ export const AuthProvider = ({ children }) => {
   const registerStudent = async (studentData) => {
     console.log("REGISTER STUDENT PAYLOAD:", studentData);
     return await axios.post(
-      "http://localhost:8000/auth/register/student",
+      "http://https://tutorappbackend.onrender.com/auth/register/student",
       studentData,
     );
   };
 
   const registerTeacher = async (teacherData) => {
     return await axios.post(
-      "http://localhost:8000/auth/register/teacher",
+      "http://https://tutorappbackend.onrender.com/auth/register/teacher",
       teacherData,
       {
         headers: {
