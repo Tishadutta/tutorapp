@@ -22,8 +22,7 @@ export const AuthProvider = ({ children }) => {
       roleType,
     });
     
-    const response = await axios.post(
-      "https://tutorappbackend.onrender.com/auth/login",
+    const response = await authAPI.login(
       {
         email,
         password,
@@ -41,26 +40,34 @@ export const AuthProvider = ({ children }) => {
     return response.data;
   };
 
+  // const registerStudent = async (studentData) => {
+  //   console.log("REGISTER STUDENT PAYLOAD:", studentData);
+  //   return await axios.post(
+  //     "http://https://tutorappbackend.onrender.com/auth/register/student",
+  //     studentData,
+  //   );
+  // };
   const registerStudent = async (studentData) => {
-    console.log("REGISTER STUDENT PAYLOAD:", studentData);
-    return await axios.post(
-      "http://https://tutorappbackend.onrender.com/auth/register/student",
-      studentData,
-    );
+    return await authAPI.registerStudent(studentData);
   };
 
-  const registerTeacher = async (teacherData) => {
-    return await axios.post(
-      "http://https://tutorappbackend.onrender.com/auth/register/teacher",
-      teacherData,
-      {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      },
-    );
-  };
-
+  // // const registerTeacher = async (teacherData) => {
+  // //   return await axios.post(
+  // //     "http://https://tutorappbackend.onrender.com/auth/register/teacher",
+  // //     teacherData,
+  // //     {
+  // //       headers: {
+  // //         "Content-Type": "multipart/form-data",
+  // //       },
+  // const registerTeacher = async (teacherData) => {
+  // return await authAPI.registerTeacher(teacherData);
+  //     },
+  //     },
+  //   );
+  // };
+const registerTeacher = async (teacherData) => {
+  return await authAPI.registerTeacher(teacherData);
+};
   const logout = () => {
     setUser(null);
     setToken(null);
