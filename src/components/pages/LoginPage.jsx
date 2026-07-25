@@ -66,18 +66,19 @@ const LoginPage = () => {
     try {
       if (
            mode === "student-login" ||
-           mode === "teacher-login" ||
-           mode === "admin-login"
+           mode === "teacher-login" 
+          //  mode === "admin-login"
       ) {
         let role = "";
 
-if (mode === "student-login") {
-  role = "student";
-} else if (mode === "teacher-login") {
-  role = "teacher";
-} else if (mode === "admin-login") {
-  role = "admin";
-}
+        if (mode === "student-login") {
+          role = "student";
+        } else if (mode === "teacher-login") {
+          role = "teacher";
+        }
+// } else if (mode === "admin-login") {
+//   role = "admin";
+// }
        console.log("Trying login for:", role);
        console.log("Current Mode:", mode);
        console.log("Sending Role:", role);
@@ -167,14 +168,14 @@ if (mode === "student-login") {
           >
             Teacher
           </button>
-          <button
+          {/* <button
             onClick={() => setMode("admin-login")}
             className={`px-4 py-2 ${
               mode === "admin-login" ? "bg-primary text-white" : "bg-gray-200"
             }`}
           >
             Admin
-          </button>
+          </button> */}
         </div>
 
         <div className="flex justify-center mb-6 gap-4">
