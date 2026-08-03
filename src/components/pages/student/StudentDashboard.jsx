@@ -39,8 +39,7 @@ const StudentDashboard = () => {
 
         console.log("LOCATION:", lat, lng);
 
-        alert(`Location detected!\nLatitude: ${lat}\nLongitude: ${lng}`);
-
+        
         setLocation({ lat, lng });
 
         toast.success("Location detected successfully.");
@@ -91,11 +90,11 @@ const StudentDashboard = () => {
     });
   };
 
-  // useEffect(() => {
-  //   if (location.lat !== null && location.lng !== null) {
-  //     searchNearbyTutors(location.lat, location.lng);
-  //   }
-  // }, [location, filters]);
+  useEffect(() => {
+    if (location.lat !== null && location.lng !== null) {
+      searchNearbyTutors(location.lat, location.lng);
+    }
+  }, [location, filters]);
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
