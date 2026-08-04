@@ -45,8 +45,8 @@ export const teacherAPI = {
 
   getProfile: () => api.get("/teachers/profile"),
 
-  getNearby: (lat, lng, radius = 5) => {
-    console.log("API getNearby called with:", lat, lng, radius);
+  getNearby: (lat, lng, radius = 5,subject, maxPrice) => {
+    console.log("API getNearby called with:", lat, lng, radius,subject,maxPrice);
 
     
     return api.get("/teachers/nearby", {
@@ -54,6 +54,8 @@ export const teacherAPI = {
         lat,
         lng,
         radius,
+        subject,
+        maxPrice,
       },
     });
   },

@@ -58,19 +58,19 @@ const StudentDashboard = () => {
       lat,
       lng,
       radius: filters.maxDistance,
+      subject: filters.subject,
+      maxPrice: filters.maxPrice,
     });
 
     teacherAPI
-      .getNearby(lat, lng, filters.maxDistance)
+      .getNearby(lat, lng, filters.maxDistance,filters.subject,filters.maxPrice)
       // .then((res) => {
       //   console.log("Nearby tutors response:", res.data);
       //   setTutors(filterTutors(res.data));
       // })
       .then((res) => {
         console.log("API RESPONSE:", res.data);
-        
-
-        setTutors(filterTutors(res.data));
+        setTutors(res.data);
       })
       .catch((err) => {
         console.error("Nearby tutors error:", err.response?.data);
@@ -90,11 +90,11 @@ const StudentDashboard = () => {
     });
   };
 
-  useEffect(() => {
-    if (location.lat !== null && location.lng !== null) {
-      searchNearbyTutors(location.lat, location.lng);
-    }
-  }, [location, filters]);
+  // useEffect(() => {
+  //   if (location.lat !== null && location.lng !== null) {
+  //     searchNearbyTutors(location.lat, location.lng);
+  //   }
+  // }, [location, filters]);
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
