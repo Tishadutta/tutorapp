@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<fileSnapshot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <files>
+    <file path="D:\tutorApp\frontend\postgreSQL\lib\vcredist140\vcredist140.nupkg" checksum="5A75AF8774075DE4CCA5723978B0DC44" />
+    <file path="D:\tutorApp\frontend\postgreSQL\lib\vcredist140\vcredist140.nuspec" checksum="C298EF007304C28DF73154FE07EFC177" />
+    <file path="D:\tutorApp\frontend\postgreSQL\lib\vcredist140\tools\chocolateyInstall.ps1" checksum="C0835789BF1B39EBE6B79B1B3F22EEAA" />
+    <file path="D:\tutorApp\frontend\postgreSQL\lib\vcredist140\tools\chocolateyUninstall.ps1" checksum="0FFC57B43B4BD80ABCFD3A38D2AE4680" />
+    <file path="D:\tutorApp\frontend\postgreSQL\lib\vcredist140\tools\data.ps1" checksum="B540D31A64B03C6AE953A1F460D08FC7" />
+  </files>
+</fileSnapshot>

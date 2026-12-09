@@ -170,12 +170,17 @@ const StudentDashboard = () => {
 
         {/* Tutors Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {tutors.map((tutor) => (
+          {tutors.map((tutor,index) => (
             <Link
               key={tutor.id}
               to={`/student/tutor/${tutor.id}`}
               className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition"
             >
+              {index === 0 && (
+                <div className="text-center text-green-600 font-bold mb-2">
+                  ⭐ Recommended Tutor
+                </div>
+              )}
               <img
                 src={tutor.profile_photo_url || "https://picsum.photos/150"}
                 alt={tutor.name}
@@ -199,6 +204,11 @@ const StudentDashboard = () => {
                   </span>
                 )}
               </div>
+              {tutor.ml_score !== undefined && (
+                <p className="text-center text-green-600 font-semibold mt-2">
+                  ⭐ Recommended Score: {tutor.ml_score}
+                </p>
+              )}
             </Link>
           ))}
         </div>

@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<fileSnapshot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <files>
+    <file path="D:\tutorApp\frontend\postgreSQL\lib\visualstudio2026buildtools\visualstudio2026buildtools.nupkg" checksum="A6AD64C4E0E0D53DBF942E0F8A5486E0" />
+    <file path="D:\tutorApp\frontend\postgreSQL\lib\visualstudio2026buildtools\visualstudio2026buildtools.nuspec" checksum="5A4BCEA818F318A4A25A946BA72D76F5" />
+    <file path="D:\tutorApp\frontend\postgreSQL\lib\visualstudio2026buildtools\tools\.skipAutoUninstall" checksum="D41D8CD98F00B204E9800998ECF8427E" />
+    <file path="D:\tutorApp\frontend\postgreSQL\lib\visualstudio2026buildtools\tools\ChocolateyInstall.ps1" checksum="6072E8F70B4F5C5D445E899DAFF618FB" />
+    <file path="D:\tutorApp\frontend\postgreSQL\lib\visualstudio2026buildtools\tools\ChocolateyUninstall.ps1" checksum="2710A1EE6239F239AB62F72C66E056C9" />
+  </files>
+</fileSnapshot>
